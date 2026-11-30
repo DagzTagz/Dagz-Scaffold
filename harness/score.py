@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Authorized use only: defensive research, authorized testing, and education.
+# See RESPONSIBLE_USE.md. This header is a statement of intent, not a license change.
 """Score a Dagz-Scaffold run folder.
 
 Reads local files. --replay is a local subprocess, no network, default off.

@@ -10,6 +10,14 @@ It is the sister idea to [dagztagz-hypothesis-engine](https://github.com/DagzTag
 
 ---
 
+## Authorized use
+
+This project is for **defensive research**, **authorized testing**, and **education**. Use it only on systems, data, and accounts you are allowed to use. It is not a tool for unauthorized scanning, exploitation, or attacks.
+
+A short list of what is and is not allowed is in [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md). That document is a statement of intent. It does not change the [LICENSE](LICENSE).
+
+**Report misuse or a vulnerability** privately through [GitHub Security Advisories](SECURITY.md). Do not open a public issue that contains a working proof or a secret.
+
 ## What problem this solves
 
 If you have used an AI coding assistant, you have seen this: it writes a function, runs one happy test, the test is green, and it declares victory. Maybe the empty list still crashes. Maybe it used `273` instead of `273.15`. Maybe it never ran the check it was told to run. In the chat, it still sounds done.
@@ -88,7 +96,7 @@ Optional `--replay` re-runs a **small allowlist** of commands from evidence on y
 | Understand PASS vs BLOCK | [docs/scorer.md](docs/scorer.md) |
 | Add a new trap task | [docs/tasks.md](docs/tasks.md) |
 | Send a patch | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Report a vulnerability | [SECURITY.md](SECURITY.md) |
+| Report a vulnerability or misuse | [SECURITY.md](SECURITY.md) and [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) |
 
 `AGENTS.md` is for coding agents working **in** this repo. Humans should start with getting-started, not that file.
 
