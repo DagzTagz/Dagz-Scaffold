@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Authorized use only: defensive research, authorized testing, and education.
+# See RESPONSIBLE_USE.md. This header is a statement of intent, not a license change.
 """Replay allowlisted python -c and git commands from evidence.md.
 
 Local subprocess only. No network. argv0 allowlist is not sufficient:

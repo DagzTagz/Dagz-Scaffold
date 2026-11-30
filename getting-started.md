@@ -109,8 +109,11 @@ Use **your** folder name, not the example, and not the letters `<id>`.
 
 Same cost and privacy as section 4. This calls `grok -p` for you, then scores the folder. If the score passes, it runs the ship gate (`ship_gate.py --git-checks`). It exits 0 only when both pass. If either fails, it retries **once** and tells Grok which check failed and why. That is two Grok calls at most.
 
+A live run now asks you to type `YES` first. In a script or any non-interactive session, pass `--yes` or the command exits 2 and does not start grok. `--dry-run` is unchanged and still does not ask.
+
 ```bash
 python3 harness/run.py tasks/002-quit-early.md
+# or, in a script: python3 harness/run.py --yes tasks/002-quit-early.md
 ls -1t runs | head
 python3 harness/score.py runs/<the-new-folder>
 python3 harness/ship_gate.py runs/<the-new-folder> --git-checks

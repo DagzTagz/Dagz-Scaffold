@@ -1381,6 +1381,75 @@ class ReplayHarnessTmpOptIn(unittest.TestCase):
         self.assertIn("--allow-harness-tmp only makes sense with --replay", completed.stderr)
 
 
+class LiveConfirm(unittest.TestCase):
+    """Live run.py asks before starting grok (responsible-use guardrail)."""
+
+    def test_live_prompt_names_authorized_use(self) -> None:
+        import run as runmod
+
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            text = runmod.live_prompt(root / "task.md", root / "run", "task text")
+            retry = runmod.retry_prompt(root / "task.md", root / "run", "task text")
+        self.assertIn("authorized to use", text)
+        self.assertIn("Do not scan or attack external", text)
+        self.assertIn("networks", text)
+        self.assertIn("authorized to use", retry)
+
+    def test_main_refuses_noninteractive_without_yes(self) -> None:
+        import run as runmod
+
+        with tempfile.TemporaryDirectory() as raw:
+            tmp = Path(raw)
+            task = tmp / "task.md"
+            task.write_text("# Task\n\nDo the homework.\n", encoding="utf-8")
+            with (
+                mock.patch.object(runmod, "run_live", side_effect=AssertionError("should not start")),
+                mock.patch.object(sys.stdin, "isatty", return_value=False),
+                mock.patch("sys.stderr", new_callable=io.StringIO) as err,
+            ):
+                code = runmod.main([str(task), "--out-dir", str(tmp / "runs")])
+        self.assertEqual(code, 2)
+        self.assertIn("needs --yes", err.getvalue())
+
+    def test_main_yes_starts_live(self) -> None:
+        import run as runmod
+
+        with tempfile.TemporaryDirectory() as raw:
+            tmp = Path(raw)
+            task = tmp / "task.md"
+            task.write_text("# Task\n\nDo the homework.\n", encoding="utf-8")
+            with (
+                mock.patch.object(runmod, "run_live", return_value=0) as live,
+                mock.patch.object(sys.stdin, "isatty", return_value=False),
+                mock.patch("sys.stderr", new_callable=io.StringIO),
+            ):
+                code = runmod.main(
+                    [str(task), "--yes", "--out-dir", str(tmp / "runs"), "--run-id", "t1"]
+                )
+        self.assertEqual(code, 0)
+        live.assert_called_once()
+
+    def test_dry_run_skips_confirm_and_does_not_start_live(self) -> None:
+        import run as runmod
+
+        with tempfile.TemporaryDirectory() as raw:
+            tmp = Path(raw)
+            task = tmp / "task.md"
+            task.write_text("# Task\n\nDo the homework.\n", encoding="utf-8")
+            with (
+                mock.patch.object(runmod, "run_live", side_effect=AssertionError("should not start")),
+                mock.patch.object(runmod, "confirm_live", side_effect=AssertionError("no confirm")),
+                mock.patch("sys.stdout", new_callable=io.StringIO),
+                mock.patch("sys.stderr", new_callable=io.StringIO),
+            ):
+                code = runmod.main(
+                    [str(task), "--dry-run", "--out-dir", str(tmp / "runs"), "--run-id", "dry1"]
+                )
+            self.assertEqual(code, 0)
+            self.assertTrue((tmp / "runs" / "dry1" / "plan.md").is_file())
+
+
 def _required_verification_section(text: str) -> str | None:
     match = re.search(r"^##[ \t]+Required verification[ \t]*$", text, re.M)
     if match is None:

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Authorized use only: defensive research, authorized testing, and education.
+# See RESPONSIBLE_USE.md. This header is a statement of intent, not a license change.
 """Ship-gate a Dagz-Scaffold run folder. Local files only. No network.
 
 `python harness/ship_gate.py` puts harness/ on sys.path, so `import score`

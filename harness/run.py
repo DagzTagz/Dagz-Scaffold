@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
+# Authorized use only: defensive research, authorized testing, and education.
+# See RESPONSIBLE_USE.md. This header is a statement of intent, not a license change.
 """Thin wrapper around `grok -p` for a task file.
 
 --dry-run writes mock artifacts and never calls the network or the model,
-even if `grok` is installed.
+even if `grok` is installed. Live mode asks for confirmation unless --yes.
 """
 
 from __future__ import annotations
@@ -179,6 +181,9 @@ def live_prompt(task_path: Path, run_dir: Path, task_text: str) -> str:
     rel_task = os.path.relpath(task_path, REPO_ROOT)
     rel_run = os.path.relpath(run_dir, REPO_ROOT)
     return f"""Follow AGENTS.md and the persist skill in this Dagz-Scaffold repo.
+Work only in this repository on the named task. Use only systems, accounts,
+and data the operator is authorized to use. Do not scan or attack external
+networks.
 
 Task file: {rel_task}
 Write all artifacts into: {rel_run}/
@@ -225,6 +230,9 @@ def retry_prompt(
     listed = "\n".join(f"- {r}" for r in reasons[:20]) or "- (no reason recorded)"
     program = "ship_gate.py" if stage == "ship_gate" else "score.py"
     return f"""{opening}
+Work only in this repository on the named task. Use only systems, accounts,
+and data the operator is authorized to use. Do not scan or attack external
+networks.
 Do not invent score.json override. Do not pass --honor-override.
 
 The previous persist of {rel_task} stopped at {program}. Reasons:
@@ -294,6 +302,41 @@ def _record_attempts(run_dir: Path, n: int) -> None:
         write_text(path, json.dumps(data, indent=2) + "\n")
     except OSError as exc:
         print(f"error: not recording attempts: {exc}", file=sys.stderr)
+
+
+def confirm_live(*, assume_yes: bool) -> bool:
+    """Refuse a live grok run until a person confirms, or --yes is passed."""
+    print(
+        "LIVE MODE: this starts the grok CLI under your login.\n"
+        "It can edit this repository and may send task text and command output to xAI.\n"
+        "Use only on systems, accounts, and data you are authorized to use.\n"
+        "Prefer --dry-run first. This project does not pay the bill.",
+        file=sys.stderr,
+    )
+    if assume_yes:
+        print("proceeding with --yes", file=sys.stderr)
+        return True
+    if not sys.stdin.isatty():
+        print(
+            "error: live mode in a non-interactive session needs --yes "
+            "(or use --dry-run).",
+            file=sys.stderr,
+        )
+        return False
+    try:
+        answer = input(
+            "Type YES to start a live grok run (anything else aborts): "
+        )
+    except EOFError:
+        print("error: no input; aborting live run", file=sys.stderr)
+        return False
+    if answer.strip() == "YES":
+        return True
+    print(
+        "aborted. no grok process started. use --dry-run for a free mock run.",
+        file=sys.stderr,
+    )
+    return False
 
 
 def run_live(task_path: Path, run_dir: Path, task_text: str) -> int:
@@ -379,6 +422,12 @@ def main(argv: list[str] | None = None) -> int:
         default=REPO_ROOT / "runs",
         help="Parent directory for run folders (default: runs/)",
     )
+    parser.add_argument(
+        "-y",
+        "--yes",
+        action="store_true",
+        help="Skip the live-mode confirmation prompt (scripts/CI). Still starts grok.",
+    )
     args = parser.parse_args(argv)
 
     task_path = args.task.expanduser()
@@ -410,6 +459,8 @@ def main(argv: list[str] | None = None) -> int:
         print("skipped grok: --dry-run does not call the model")
         return 0
 
+    if not confirm_live(assume_yes=args.yes):
+        return 2
     return run_live(task_path, run_dir, task_text)
 
 
