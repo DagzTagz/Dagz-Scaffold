@@ -69,7 +69,7 @@ The full walk, including a real persist: **[getting-started.md](getting-started.
 
 The smoke commands and `--dry-run` never call the model. They cost nothing.
 
-A live persist (`grok` in the repo, or `python3 harness/run.py` without `--dry-run`) uses **your** Grok account. It may send task text, diffs, and command output to xAI. This project does not cap that bill.
+A live persist (`grok` in the repo, or `python3 harness/run.py` without `--dry-run`) uses **your** Grok account. `run.py` asks you to type `YES` first, or to pass `--yes` in a script. It may send task text, diffs, and command output to xAI. This project does not cap that bill.
 
 `--dry-run` writes a **fake** folder under `runs/`. Scoring that folder is **supposed** to fail (`dry_run`). That is not a successful persist.
 

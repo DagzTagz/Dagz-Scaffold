@@ -13,7 +13,7 @@ Versions follow [Semantic Versioning](https://semver.org/) while pre-1.0 (`0.x` 
 
 ### Changed
 
-- **Breaking:** `python3 harness/run.py TASK` without `--dry-run` now asks you to type `YES`, or to pass `--yes`, before it starts the grok CLI. A non-interactive session without `--yes` exits 2 and does not start grok. `--dry-run` is unchanged. The agent prompt also tells the agent to work only in this repository, on systems the operator is authorized to use.
+- **Breaking:** `python3 harness/run.py TASK` without `--dry-run` now asks you to type `YES`, or to pass `--yes`, before it starts the grok CLI. A non-interactive session without `--yes` exits 2 and does not start grok. `--dry-run` is unchanged. The agent prompt also tells the agent to work only in this repository, on systems the operator is authorized to use. [getting-started.md](getting-started.md) and the README describe the new prompt.
 
 ### Docs
 
