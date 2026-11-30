@@ -11,9 +11,14 @@ Versions follow [Semantic Versioning](https://semver.org/) while pre-1.0 (`0.x` 
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `python3 harness/run.py TASK` without `--dry-run` now asks you to type `YES`, or to pass `--yes`, before it starts the grok CLI. A non-interactive session without `--yes` exits 2 and does not start grok. `--dry-run` is unchanged. The agent prompt also tells the agent to work only in this repository, on systems the operator is authorized to use.
+
 ### Docs
 
 - The Grok Build CLI links in the README and getting-started guide now point at the official repository, [xai-org/grok-build](https://github.com/xai-org/grok-build). The old `xai-org/grok-cli` URL returned 404.
+- Added [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md), [DISCLAIMER.md](DISCLAIMER.md), and an authorized-use section in the README. These are statements of intent. They do not change the MIT license, and you remain free to use the software under that license.
 
 ---
 
