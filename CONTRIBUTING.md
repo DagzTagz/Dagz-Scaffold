@@ -47,11 +47,47 @@ How the inspector thinks: [docs/scorer.md](docs/scorer.md).
 
 Name the branch after the change (`docs/find-a-run`, `fix/readme-typo`, `feat/task-006`). Keep one concern per PR. Match the style of nearby files. If you change how people run the tool, update the docs in the same PR. If you change the scorer or fixtures, add or adjust tests.
 
-Commit messages in the present tense help (`docs: explain how to find a run folder`). Signed commits are welcome and not required.
+Commit messages in the present tense help (`docs: explain how to find a run folder`). Every commit needs a DCO sign-off. See [Sign off your commits](#sign-off-your-commits) below.
 
 The pull request template asks what changed, why, and how you tested it. Paste the smoke commands. Do not attach live `runs/`. If an AI tool helped, say so in a sentence. You remain responsible for every line.
 
 Maintainers may ask for changes, split a PR, or decline work that fights v0 (no mystery pip packages, no model calls from `score.py`).
+
+## Sign off your commits
+
+Every commit in a pull request must have a sign-off. This is required. An automatic check named `dco` runs on each pull request and fails if any commit in that pull request is missing one. The check looks only at the commits in the pull request, not at older history on `main`.
+
+A sign-off is one line at the end of the commit message:
+
+```text
+Signed-off-by: Your Name <your.email@example.com>
+```
+
+By adding it, you certify the Developer Certificate of Origin (DCO), a short statement that you wrote the change or otherwise have the right to submit it under this project's license. You can read it at https://developercertificate.org/.
+
+Add it when you commit. The `-s` option (a lowercase s) adds the sign-off:
+
+```bash
+git commit -s -m "docs: short description of the change"
+```
+
+Git uses the name and email from your git settings for that line. If you have not set them yet, run these once, with your own name and email:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+```
+
+If a commit is missing the sign-off:
+
+- On your most recent commit, run `git commit --amend -s --no-edit`. This adds the sign-off to that commit without changing its message.
+- On older commits in your branch, run `git rebase --signoff main`. This adds the sign-off to each of your commits since `main`.
+
+If you already pushed the branch, push again with `git push --force-with-lease`.
+
+### Cryptographic signatures (preferred, not required)
+
+A cryptographic signature is different from a sign-off. It is made with a GPG or SSH key, and GitHub shows it as a green **Verified** badge next to the commit. Cryptographically signed commits are preferred but not required. The `Signed-off-by` line above is still required either way. To set up signing, see GitHub's guide: [Signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits).
 
 ---
 

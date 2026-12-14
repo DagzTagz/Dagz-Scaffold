@@ -20,6 +20,9 @@ Versions follow [Semantic Versioning](https://semver.org/) while pre-1.0 (`0.x` 
 - The Grok Build CLI links in the README and getting-started guide now point at the official repository, [xai-org/grok-build](https://github.com/xai-org/grok-build). The old `xai-org/grok-cli` URL returned 404.
 - Added [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md), [DISCLAIMER.md](DISCLAIMER.md), and an authorized-use section in the README. These are statements of intent. They do not change the MIT license, and you remain free to use the software under that license.
 
+- Added a GitHub Actions check, `.github/workflows/dco.yml`, that fails a pull request if any of its commits is missing a DCO `Signed-off-by` line. It checks only the pull request's own commits and skips merge commits.
+- CONTRIBUTING.md now says the DCO sign-off is required on every commit and enforced by the `dco` check, and notes that cryptographically signed commits (GPG or SSH, shown as Verified on GitHub) are preferred but not required.
+
 ---
 
 ## [0.2.0] - 2026-11-25
